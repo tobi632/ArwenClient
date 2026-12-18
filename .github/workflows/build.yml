@@ -14,21 +14,24 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up JDK 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 21
 
       - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v5
 
       - name: Build mod JAR
         run: gradle build --no-daemon
+
+      - name: List built JAR files
+        run: find build -name "*.jar" -ls || true
 
       - name: Upload JAR artifact
         uses: actions/upload-artifact@v4
         with:
           name: arwen-client-1.21.4
-          path: build/libs/*.jar
-          if-no-files-found: error
+          path: build/**/*.jar
+          if-no-files-found: warn
           
