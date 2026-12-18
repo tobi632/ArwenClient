@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "com.arwen.client",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "ArwenClientSingle$ClientTickMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
